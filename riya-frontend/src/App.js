@@ -107,7 +107,8 @@ function App() {
     setIsListening(false);
 
     try {
-      const response = await axios.post('http://127.0.0.1:8000/chat', { message: finalMsg });
+      // const response = await axios.post('http://127.0.0.1:8000/chat', { message: finalMsg });
+      const response = await axios.post('https://riya-backend-yhgr.onrender.com/chat', { message: finalMsg });
       const { reply, emotion, audio_url } = response.data;
       
       setMessages(prev => [...prev, { role: 'assistant', content: reply }]);
