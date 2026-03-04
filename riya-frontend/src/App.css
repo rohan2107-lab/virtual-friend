@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+:root {
+  --neon-blue: #00d2ff;
+  --neon-purple: #9d50bb;
+  --neon-green: #00ff87;
+  --neon-red: #ff0055;
+  --neon-gold: #f8b500;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --riya-scale: 1; /* Default scale updated by React */
+}
+
+* { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body {
+  margin: 0;
+  background: #020202;
+  color: white;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.app-container {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 30%, #1a2a6c44, #020202 70%);
+  position: relative;
+}
+
+/* --- THE DYNAMIC CORE --- */
+.avatar-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+}
+
+.riya-visual {
+  position: relative;
+  width: 220px; /* Slightly larger to frame the Lottie girl better */
+  height: 220px;
+}
+
+.riya-core {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 1s ease, box-shadow 1s ease, transform 0.1s ease-out;
+  animation: morph 8s ease-in-out infinite;
+  
+  /* REACT VOLUME ANALYZER SCALE */
+  transform: scale(var(--riya-scale)); 
+  position: relative;
+  /* overflow: hidden is removed so the Lottie character can breathe */
+}
+
+/* Updated Holographic Scanline for Lottie Character */
+.riya-core::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.05), transparent);
+  animation: scan 4s linear infinite;
+  pointer-events: none;
+  z-index: 2; /* Sits slightly over the character */
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* --- EMOTION COLOR SCHEMES --- */
+.riya-core.SUPPORTIVE { 
+  background: radial-gradient(circle, rgba(0, 210, 255, 0.2), transparent 70%);
+  box-shadow: 0 0 60px rgba(0, 210, 255, 0.3);
+}
+
+.riya-core.HAPPY { 
+  background: radial-gradient(circle, rgba(0, 255, 135, 0.2), transparent 70%);
+  box-shadow: 0 0 70px rgba(0, 255, 135, 0.4);
+}
+
+.riya-core.EXCITED { 
+  background: radial-gradient(circle, rgba(255, 0, 204, 0.2), transparent 70%);
+  box-shadow: 0 0 80px rgba(255, 0, 204, 0.5);
+  animation: morph 4s ease-in-out infinite; 
+}
+
+.riya-core.SAD { 
+  background: radial-gradient(circle, rgba(76, 161, 175, 0.2), transparent 70%);
+  box-shadow: 0 0 40px rgba(76, 161, 175, 0.2);
+}
+
+/* Lottie Specific Tuning */
+.riya-core > div {
+  z-index: 1;
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.2));
+}
+
+/* --- UI COMPONENTS --- */
+.mode-selector { display: flex; justify-content: center; gap: 10px; padding: 20px; z-index: 10; }
+.mode-selector button {
+  background: var(--glass); border: 1px solid var(--glass-border); color: #aaa;
+  padding: 8px 16px; border-radius: 20px; cursor: pointer; transition: 0.3s;
+}
+.mode-selector button.active { background: rgba(0, 210, 255, 0.2); color: var(--neon-blue); border-color: var(--neon-blue); }
+
+.chat-window {
+  position: absolute; bottom: 100px; width: 100%; max-height: 35vh;
+  padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  mask-image: linear-gradient(to top, black 80%, transparent);
+}
+
+.bubble { max-width: 85%; padding: 12px 18px; border-radius: 20px; font-size: 0.95rem; backdrop-filter: blur(10px); border: 1px solid var(--glass-border); }
+.assistant .bubble { background: var(--glass); color: #e0e0e0; align-self: flex-start; border-bottom-left-radius: 2px; }
+.user .bubble { background: linear-gradient(90deg, #4facfe, #00f2fe); color: #000; font-weight: 500; align-self: flex-end; border-bottom-right-radius: 2px; }
+
+.input-area { padding: 15px 20px 30px; background: rgba(0,0,0,0.8); backdrop-filter: blur(20px); display: flex; align-items: center; gap: 12px; }
+input { flex: 1; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 25px; padding: 12px 20px; color: white; outline: none; }
+
+.mic-btn, .send-btn {
+  background: none; border: 1px solid var(--glass-border); color: white;
+  width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+
+.mic-btn.listening { background: var(--neon-red); border-color: var(--neon-red); animation: pulse-red 1s infinite; }
+
+@keyframes morph {
+  0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+  50% { border-radius: 60% 40% 30% 70% / 50% 60% 40% 60%; }
+}
+
+@keyframes pulse-red {
+  0% { box-shadow: 0 0 0 0 rgba(255, 0, 85, 0.7); }
+  100% { box-shadow: 0 0 0 15px rgba(255, 0, 85, 0); }
+}
+
+.listening-ring {
+  position: absolute; top: -15px; left: -15px; right: -15px; bottom: -15px;
+  border: 2px solid var(--neon-blue); border-radius: 50%; animation: ripple 1.5s infinite;
+}
+
+@keyframes ripple { 0% { transform: scale(0.9); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
